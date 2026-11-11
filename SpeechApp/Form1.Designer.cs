@@ -69,6 +69,7 @@ namespace SpeechApp
             //
             // btnDuraklat
             //
+            btnDuraklat.Enabled = false;
             btnDuraklat.Location = new Point(121, 182);
             btnDuraklat.Name = "btnDuraklat";
             btnDuraklat.Size = new Size(100, 32);
@@ -79,6 +80,7 @@ namespace SpeechApp
             //
             // btnDurdur
             //
+            btnDurdur.Enabled = false;
             btnDurdur.Location = new Point(227, 182);
             btnDurdur.Name = "btnDurdur";
             btnDurdur.Size = new Size(100, 32);

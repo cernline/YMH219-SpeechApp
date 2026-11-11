@@ -13,6 +13,9 @@ namespace SpeechApp
             // Olaylar arayüz iş parçacığında gelsin diye form oluşturulduktan sonra oluşturuluyor.
             okuyucu = new SpeechSynthesizer();
             okuyucu.SetOutputToDefaultAudioDevice();
+            okuyucu.SpeakStarted += Okuyucu_SpeakStarted;
+            okuyucu.SpeakCompleted += Okuyucu_SpeakCompleted;
+            OkumaDurumu("Hazır");
         }
 
         // ---- Metni seslendirme (Text-to-Speech) ----
@@ -34,12 +37,12 @@ namespace SpeechApp
             if (okuyucu.State == SynthesizerState.Speaking)
             {
                 okuyucu.Pause();
-                btnDuraklat.Text = "Devam Et";
+                OkumaDurumu("Duraklatıldı");
             }
             else if (okuyucu.State == SynthesizerState.Paused)
             {
                 okuyucu.Resume();
-                btnDuraklat.Text = "Duraklat";
+                OkumaDurumu("Okunuyor");
             }
         }
 
@@ -62,7 +65,28 @@ namespace SpeechApp
                 okuyucu.Resume();
             }
             okuyucu.SpeakAsyncCancelAll();
-            btnDuraklat.Text = "Duraklat";
+        }
+
+        private void Okuyucu_SpeakStarted(object? sender, SpeakStartedEventArgs e)
+        {
+            OkumaDurumu("Okunuyor");
+        }
+
+        private void Okuyucu_SpeakCompleted(object? sender, SpeakCompletedEventArgs e)
+        {
+            OkumaDurumu("Hazır");
+        }
+
+        // Okuma durumuna göre etiket ve butonlar güncelleniyor.
+        private void OkumaDurumu(string durum)
+        {
+            bool hazir = durum == "Hazır";
+            lblOkumaDurum.Text = "Durum: " + durum;
+            lblOkumaDurum.ForeColor = hazir ? SystemColors.ControlText : (durum == "Okunuyor" ? Color.Green : Color.DarkOrange);
+            btnOku.Enabled = hazir;
+            btnDuraklat.Enabled = !hazir;
+            btnDurdur.Enabled = !hazir;
+            btnDuraklat.Text = durum == "Duraklatıldı" ? "Devam Et" : "Duraklat";
         }
     }
 }
