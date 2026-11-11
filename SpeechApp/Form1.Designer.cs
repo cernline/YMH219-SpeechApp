@@ -65,6 +65,7 @@ namespace SpeechApp
             btnOku.TabIndex = 1;
             btnOku.Text = "Başlat";
             btnOku.UseVisualStyleBackColor = true;
+            btnOku.Click += btnOku_Click;
             //
             // btnDuraklat
             //
