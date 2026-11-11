@@ -28,5 +28,41 @@ namespace SpeechApp
 
             okuyucu.SpeakAsync(metin);
         }
+
+        private void btnDuraklat_Click(object sender, EventArgs e)
+        {
+            if (okuyucu.State == SynthesizerState.Speaking)
+            {
+                okuyucu.Pause();
+                btnDuraklat.Text = "Devam Et";
+            }
+            else if (okuyucu.State == SynthesizerState.Paused)
+            {
+                okuyucu.Resume();
+                btnDuraklat.Text = "Duraklat";
+            }
+        }
+
+        private void btnDurdur_Click(object sender, EventArgs e)
+        {
+            OkumayiDurdur();
+        }
+
+        private void btnTemizleOkuma_Click(object sender, EventArgs e)
+        {
+            OkumayiDurdur();
+            rtbOkunacak.Clear();
+        }
+
+        private void OkumayiDurdur()
+        {
+            // Duraklatılmış okuma iptal edilmeden önce devam ettiriliyor.
+            if (okuyucu.State == SynthesizerState.Paused)
+            {
+                okuyucu.Resume();
+            }
+            okuyucu.SpeakAsyncCancelAll();
+            btnDuraklat.Text = "Duraklat";
+        }
     }
 }

@@ -75,6 +75,7 @@ namespace SpeechApp
             btnDuraklat.TabIndex = 2;
             btnDuraklat.Text = "Duraklat";
             btnDuraklat.UseVisualStyleBackColor = true;
+            btnDuraklat.Click += btnDuraklat_Click;
             //
             // btnDurdur
             //
@@ -84,6 +85,7 @@ namespace SpeechApp
             btnDurdur.TabIndex = 3;
             btnDurdur.Text = "Durdur";
             btnDurdur.UseVisualStyleBackColor = true;
+            btnDurdur.Click += btnDurdur_Click;
             //
             // btnTemizleOkuma
             //
@@ -93,6 +95,7 @@ namespace SpeechApp
             btnTemizleOkuma.TabIndex = 4;
             btnTemizleOkuma.Text = "Temizle";
             btnTemizleOkuma.UseVisualStyleBackColor = true;
+            btnTemizleOkuma.Click += btnTemizleOkuma_Click;
             //
             // lblOkumaDurum
             //
