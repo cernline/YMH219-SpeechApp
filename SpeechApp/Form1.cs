@@ -18,12 +18,7 @@ namespace SpeechApp
             okuyucu.SpeakStarted += Okuyucu_SpeakStarted;
             okuyucu.SpeakCompleted += Okuyucu_SpeakCompleted;
             OkumaDurumu("Hazır");
-
-            if (okuyucu.GetInstalledVoices().Count == 0)
-            {
-                btnOku.Enabled = false;
-                lblOkumaDurum.Text = "Durum: Yüklü ses bulunamadı";
-            }
+            SesleriYukle();
         }
 
         // ---- Metni seslendirme (Text-to-Speech) ----
@@ -100,6 +95,45 @@ namespace SpeechApp
             btnDuraklat.Enabled = !hazir;
             btnDurdur.Enabled = !hazir;
             btnDuraklat.Text = durum == "Duraklatıldı" ? "Devam Et" : "Duraklat";
+        }
+
+        private void SesleriYukle()
+        {
+            foreach (InstalledVoice ses in okuyucu.GetInstalledVoices())
+            {
+                if (ses.Enabled)
+                {
+                    cmbSes.Items.Add(ses.VoiceInfo.Name);
+                }
+            }
+
+            if (cmbSes.Items.Count == 0)
+            {
+                btnOku.Enabled = false;
+                cmbSes.Enabled = false;
+                lblOkumaDurum.Text = "Durum: Yüklü ses bulunamadı";
+                return;
+            }
+
+            cmbSes.SelectedItem = okuyucu.Voice.Name;
+            if (cmbSes.SelectedIndex < 0)
+            {
+                cmbSes.SelectedIndex = 0;
+            }
+        }
+
+        private void cmbSes_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbSes.SelectedItem != null)
+            {
+                okuyucu.SelectVoice(cmbSes.SelectedItem.ToString()!);
+            }
+        }
+
+        private void trbHiz_ValueChanged(object sender, EventArgs e)
+        {
+            okuyucu.Rate = trbHiz.Value;
+            lblHiz.Text = "Hız: " + trbHiz.Value;
         }
 
         // ---- Konuşmayı metne çevirme (Speech-to-Text) ----

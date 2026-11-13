@@ -24,6 +24,10 @@ namespace SpeechApp
             btnDurdur = new Button();
             btnTemizleOkuma = new Button();
             lblOkumaDurum = new Label();
+            lblSes = new Label();
+            cmbSes = new ComboBox();
+            lblHiz = new Label();
+            trbHiz = new TrackBar();
             grpDinleme = new GroupBox();
             rtbTaninan = new RichTextBox();
             btnDinle = new Button();
@@ -31,11 +35,16 @@ namespace SpeechApp
             btnTemizleDinleme = new Button();
             lblDinlemeDurum = new Label();
             grpOkuma.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)trbHiz).BeginInit();
             grpDinleme.SuspendLayout();
             SuspendLayout();
             //
             // grpOkuma
             //
+            grpOkuma.Controls.Add(trbHiz);
+            grpOkuma.Controls.Add(lblHiz);
+            grpOkuma.Controls.Add(cmbSes);
+            grpOkuma.Controls.Add(lblSes);
             grpOkuma.Controls.Add(lblOkumaDurum);
             grpOkuma.Controls.Add(btnTemizleOkuma);
             grpOkuma.Controls.Add(btnDurdur);
@@ -107,6 +116,42 @@ namespace SpeechApp
             lblOkumaDurum.Size = new Size(95, 20);
             lblOkumaDurum.TabIndex = 5;
             lblOkumaDurum.Text = "Durum: Hazır";
+            //
+            // lblSes
+            //
+            lblSes.AutoSize = true;
+            lblSes.Location = new Point(15, 235);
+            lblSes.Name = "lblSes";
+            lblSes.Size = new Size(34, 20);
+            lblSes.TabIndex = 6;
+            lblSes.Text = "Ses:";
+            //
+            // cmbSes
+            //
+            cmbSes.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbSes.Location = new Point(58, 231);
+            cmbSes.Name = "cmbSes";
+            cmbSes.Size = new Size(300, 28);
+            cmbSes.TabIndex = 7;
+            cmbSes.SelectedIndexChanged += cmbSes_SelectedIndexChanged;
+            //
+            // lblHiz
+            //
+            lblHiz.AutoSize = true;
+            lblHiz.Location = new Point(380, 235);
+            lblHiz.Name = "lblHiz";
+            lblHiz.Size = new Size(50, 20);
+            lblHiz.TabIndex = 8;
+            lblHiz.Text = "Hız: 0";
+            //
+            // trbHiz
+            //
+            trbHiz.Location = new Point(450, 224);
+            trbHiz.Minimum = -10;
+            trbHiz.Name = "trbHiz";
+            trbHiz.Size = new Size(270, 56);
+            trbHiz.TabIndex = 9;
+            trbHiz.ValueChanged += trbHiz_ValueChanged;
             //
             // grpDinleme
             //
@@ -182,6 +227,7 @@ namespace SpeechApp
             Text = "Ses ve Metin Dönüştürücü";
             grpOkuma.ResumeLayout(false);
             grpOkuma.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)trbHiz).EndInit();
             grpDinleme.ResumeLayout(false);
             grpDinleme.PerformLayout();
             ResumeLayout(false);
@@ -196,6 +242,10 @@ namespace SpeechApp
         private Button btnDurdur;
         private Button btnTemizleOkuma;
         private Label lblOkumaDurum;
+        private Label lblSes;
+        private ComboBox cmbSes;
+        private Label lblHiz;
+        private TrackBar trbHiz;
         private GroupBox grpDinleme;
         private RichTextBox rtbTaninan;
         private Button btnDinle;
