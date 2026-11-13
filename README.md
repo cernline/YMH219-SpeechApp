@@ -75,7 +75,9 @@ Konuşma tanıma dili yüklü olmayan bilgisayarda Dinlemeyi Başlat'a basıldı
 - Okuma, bilgisayarda yüklü seslerle yapılıyor. Türkçe ses yüklü değilse Türkçe metin İngilizce sesle okunuyor ve telaffuz bozuk oluyor.
 - System.Speech'in kullandığı Windows konuşma tanıma altyapısında Türkçe tanıyıcı bulunmayabiliyor. Bu durumda yüklü başka bir dil (örneğin İngilizce) kullanılıyor, Türkçe konuşma doğru tanınmıyor.
 - Geliştirmenin yapıldığı bilgisayarda yüklü konuşma tanıma dili olmadığı için konuşma tanıma bölümü burada hata mesajıyla denenebildi.
+- Konuşma tanıma dikte modunda çalışıyor, gürültülü ortamda ya da hızlı konuşmada yanlış kelimeler çıkabiliyor.
 - Ses seçimi okuma sırasında kapalı, okuma bitince değiştirilebiliyor.
+- Okunan ya da tanınan metin dosyaya kaydedilmiyor.
 
 ## Geliştirici
 
