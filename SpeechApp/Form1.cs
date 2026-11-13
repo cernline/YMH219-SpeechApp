@@ -18,6 +18,12 @@ namespace SpeechApp
             okuyucu.SpeakStarted += Okuyucu_SpeakStarted;
             okuyucu.SpeakCompleted += Okuyucu_SpeakCompleted;
             OkumaDurumu("Hazır");
+
+            if (okuyucu.GetInstalledVoices().Count == 0)
+            {
+                btnOku.Enabled = false;
+                lblOkumaDurum.Text = "Durum: Yüklü ses bulunamadı";
+            }
         }
 
         // ---- Metni seslendirme (Text-to-Speech) ----
@@ -77,6 +83,11 @@ namespace SpeechApp
         private void Okuyucu_SpeakCompleted(object? sender, SpeakCompletedEventArgs e)
         {
             OkumaDurumu("Hazır");
+
+            if (e.Error != null)
+            {
+                MessageBox.Show("Metin okunamadı: " + e.Error.Message, "Hata");
+            }
         }
 
         // Okuma durumuna göre etiket ve butonlar güncelleniyor.
@@ -95,29 +106,59 @@ namespace SpeechApp
 
         private void btnDinle_Click(object sender, EventArgs e)
         {
-            try
+            if (tanima == null)
             {
+                tanima = TanimaMotoruOlustur();
                 if (tanima == null)
                 {
-                    tanima = new SpeechRecognitionEngine();
-                    tanima.LoadGrammar(new DictationGrammar());
-                    tanima.SpeechRecognized += Tanima_SpeechRecognized;
+                    return;
                 }
+            }
 
+            try
+            {
                 tanima.SetInputToDefaultAudioDevice();
                 tanima.RecognizeAsync(RecognizeMode.Multiple);
             }
-            catch (InvalidOperationException ex)
+            catch (InvalidOperationException)
             {
-                MessageBox.Show("Dinleme başlatılamadı: " + ex.Message, "Hata");
+                MessageBox.Show("Mikrofona erişilemedi. Mikrofonun takılı olduğundan ve Windows gizlilik ayarlarında mikrofon izninin açık olduğundan emin olun.", "Mikrofon Hatası");
                 return;
             }
             DinlemeDurumu(true);
         }
 
+        // Türkçe tanıyıcı yüklüyse o, yoksa bilgisayardaki ilk tanıyıcı kullanılıyor.
+        private SpeechRecognitionEngine? TanimaMotoruOlustur()
+        {
+            var taniyicilar = SpeechRecognitionEngine.InstalledRecognizers();
+            if (taniyicilar.Count == 0)
+            {
+                MessageBox.Show("Bilgisayarda yüklü bir konuşma tanıma dili bulunamadı. Windows ayarlarından konuşma tanıma destekli bir dil eklenmesi gerekiyor.", "Konuşma Tanıma Hatası");
+                return null;
+            }
+
+            RecognizerInfo secilen = taniyicilar.FirstOrDefault(t => t.Culture.Name == "tr-TR") ?? taniyicilar[0];
+            SpeechRecognitionEngine motor = new SpeechRecognitionEngine(secilen);
+            motor.LoadGrammar(new DictationGrammar());
+            motor.SpeechRecognized += Tanima_SpeechRecognized;
+            motor.RecognizeCompleted += Tanima_RecognizeCompleted;
+            return motor;
+        }
+
         private void Tanima_SpeechRecognized(object? sender, SpeechRecognizedEventArgs e)
         {
             rtbTaninan.AppendText("[" + DateTime.Now.ToString("HH:mm:ss") + "] " + e.Result.Text + Environment.NewLine);
+        }
+
+        // Dinleme bir hatayla biterse (örneğin mikrofon çıkarılırsa) kullanıcıya bildiriliyor.
+        private void Tanima_RecognizeCompleted(object? sender, RecognizeCompletedEventArgs e)
+        {
+            DinlemeDurumu(false);
+            if (e.Error != null)
+            {
+                MessageBox.Show("Dinleme durdu: " + e.Error.Message, "Konuşma Tanıma Hatası");
+            }
         }
 
         private void btnDinlemeDurdur_Click(object sender, EventArgs e)
