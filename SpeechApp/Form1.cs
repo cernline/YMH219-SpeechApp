@@ -1,10 +1,12 @@
 using System.Speech.Synthesis;
+using System.Speech.Recognition;
 
 namespace SpeechApp
 {
     public partial class Form1 : Form
     {
         private readonly SpeechSynthesizer okuyucu;
+        private SpeechRecognitionEngine? tanima;
 
         public Form1()
         {
@@ -87,6 +89,39 @@ namespace SpeechApp
             btnDuraklat.Enabled = !hazir;
             btnDurdur.Enabled = !hazir;
             btnDuraklat.Text = durum == "Duraklatıldı" ? "Devam Et" : "Duraklat";
+        }
+
+        // ---- Konuşmayı metne çevirme (Speech-to-Text) ----
+
+        private void btnDinle_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (tanima == null)
+                {
+                    tanima = new SpeechRecognitionEngine();
+                    tanima.LoadGrammar(new DictationGrammar());
+                    tanima.SpeechRecognized += Tanima_SpeechRecognized;
+                }
+
+                tanima.SetInputToDefaultAudioDevice();
+                tanima.RecognizeAsync(RecognizeMode.Multiple);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show("Dinleme başlatılamadı: " + ex.Message, "Hata");
+                return;
+            }
+        }
+
+        private void Tanima_SpeechRecognized(object? sender, SpeechRecognizedEventArgs e)
+        {
+            rtbTaninan.AppendText("[" + DateTime.Now.ToString("HH:mm:ss") + "] " + e.Result.Text + Environment.NewLine);
+        }
+
+        private void btnTemizleDinleme_Click(object sender, EventArgs e)
+        {
+            rtbTaninan.Clear();
         }
     }
 }

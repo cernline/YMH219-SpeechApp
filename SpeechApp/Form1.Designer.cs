@@ -139,6 +139,7 @@ namespace SpeechApp
             btnDinle.TabIndex = 1;
             btnDinle.Text = "Dinlemeyi Başlat";
             btnDinle.UseVisualStyleBackColor = true;
+            btnDinle.Click += btnDinle_Click;
             //
             // btnDinlemeDurdur
             //
@@ -157,6 +158,7 @@ namespace SpeechApp
             btnTemizleDinleme.TabIndex = 3;
             btnTemizleDinleme.Text = "Temizle";
             btnTemizleDinleme.UseVisualStyleBackColor = true;
+            btnTemizleDinleme.Click += btnTemizleDinleme_Click;
             //
             // lblDinlemeDurum
             //
