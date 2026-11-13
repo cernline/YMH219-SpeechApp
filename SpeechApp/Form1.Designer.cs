@@ -143,12 +143,14 @@ namespace SpeechApp
             //
             // btnDinlemeDurdur
             //
+            btnDinlemeDurdur.Enabled = false;
             btnDinlemeDurdur.Location = new Point(171, 214);
             btnDinlemeDurdur.Name = "btnDinlemeDurdur";
             btnDinlemeDurdur.Size = new Size(150, 32);
             btnDinlemeDurdur.TabIndex = 2;
             btnDinlemeDurdur.Text = "Dinlemeyi Durdur";
             btnDinlemeDurdur.UseVisualStyleBackColor = true;
+            btnDinlemeDurdur.Click += btnDinlemeDurdur_Click;
             //
             // btnTemizleDinleme
             //

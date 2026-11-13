@@ -112,6 +112,7 @@ namespace SpeechApp
                 MessageBox.Show("Dinleme başlatılamadı: " + ex.Message, "Hata");
                 return;
             }
+            DinlemeDurumu(true);
         }
 
         private void Tanima_SpeechRecognized(object? sender, SpeechRecognizedEventArgs e)
@@ -119,9 +120,23 @@ namespace SpeechApp
             rtbTaninan.AppendText("[" + DateTime.Now.ToString("HH:mm:ss") + "] " + e.Result.Text + Environment.NewLine);
         }
 
+        private void btnDinlemeDurdur_Click(object sender, EventArgs e)
+        {
+            tanima?.RecognizeAsyncCancel();
+            DinlemeDurumu(false);
+        }
+
         private void btnTemizleDinleme_Click(object sender, EventArgs e)
         {
             rtbTaninan.Clear();
+        }
+
+        private void DinlemeDurumu(bool acik)
+        {
+            btnDinle.Enabled = !acik;
+            btnDinlemeDurdur.Enabled = acik;
+            lblDinlemeDurum.Text = acik ? "Durum: Dinleniyor, konuşabilirsiniz" : "Durum: Kapalı";
+            lblDinlemeDurum.ForeColor = acik ? Color.Green : SystemColors.ControlText;
         }
     }
 }
