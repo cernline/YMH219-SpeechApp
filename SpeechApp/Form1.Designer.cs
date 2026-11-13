@@ -225,6 +225,7 @@ namespace SpeechApp
             Controls.Add(grpOkuma);
             Name = "Form1";
             Text = "Ses ve Metin Dönüştürücü";
+            FormClosing += Form1_FormClosing;
             grpOkuma.ResumeLayout(false);
             grpOkuma.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)trbHiz).EndInit();

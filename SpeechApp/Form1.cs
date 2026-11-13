@@ -214,5 +214,21 @@ namespace SpeechApp
             lblDinlemeDurum.Text = acik ? "Durum: Dinleniyor, konuşabilirsiniz" : "Durum: Kapalı";
             lblDinlemeDurum.ForeColor = acik ? Color.Green : SystemColors.ControlText;
         }
+
+        // Ses ve mikrofon kaynakları form kapanırken serbest bırakılıyor.
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            okuyucu.SpeakStarted -= Okuyucu_SpeakStarted;
+            okuyucu.SpeakCompleted -= Okuyucu_SpeakCompleted;
+            OkumayiDurdur();
+            okuyucu.Dispose();
+
+            if (tanima != null)
+            {
+                tanima.RecognizeCompleted -= Tanima_RecognizeCompleted;
+                tanima.RecognizeAsyncCancel();
+                tanima.Dispose();
+            }
+        }
     }
 }
