@@ -95,6 +95,7 @@ namespace SpeechApp
             btnDuraklat.Enabled = !hazir;
             btnDurdur.Enabled = !hazir;
             btnDuraklat.Text = durum == "Duraklatıldı" ? "Devam Et" : "Duraklat";
+            cmbSes.Enabled = hazir;
         }
 
         private void SesleriYukle()
