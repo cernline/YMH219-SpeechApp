@@ -5,7 +5,7 @@ namespace SpeechApp
 {
     public partial class Form1 : Form
     {
-        private readonly SpeechSynthesizer okuyucu;
+        private SpeechSynthesizer okuyucu = null!;
         private SpeechRecognitionEngine? tanima;
 
         public Form1()
@@ -13,15 +13,34 @@ namespace SpeechApp
             InitializeComponent();
 
             // Olaylar arayüz iş parçacığında gelsin diye form oluşturulduktan sonra oluşturuluyor.
-            okuyucu = new SpeechSynthesizer();
-            okuyucu.SetOutputToDefaultAudioDevice();
-            okuyucu.SpeakStarted += Okuyucu_SpeakStarted;
-            okuyucu.SpeakCompleted += Okuyucu_SpeakCompleted;
+            OkuyucuOlustur();
             OkumaDurumu("Hazır");
             SesleriYukle();
         }
 
         // ---- Metni seslendirme (Text-to-Speech) ----
+
+        private void OkuyucuOlustur()
+        {
+            okuyucu = new SpeechSynthesizer();
+            okuyucu.SetOutputToDefaultAudioDevice();
+            okuyucu.SpeakStarted += Okuyucu_SpeakStarted;
+            okuyucu.SpeakCompleted += Okuyucu_SpeakCompleted;
+        }
+
+        private void OkuyucuyuKapat()
+        {
+            okuyucu.SpeakStarted -= Okuyucu_SpeakStarted;
+            okuyucu.SpeakCompleted -= Okuyucu_SpeakCompleted;
+
+            // Duraklatılmış okuma iptal edilmeden önce devam ettiriliyor.
+            if (okuyucu.State == SynthesizerState.Paused)
+            {
+                okuyucu.Resume();
+            }
+            okuyucu.SpeakAsyncCancelAll();
+            okuyucu.Dispose();
+        }
 
         private void btnOku_Click(object sender, EventArgs e)
         {
@@ -62,12 +81,19 @@ namespace SpeechApp
 
         private void OkumayiDurdur()
         {
-            // Duraklatılmış okuma iptal edilmeden önce devam ettiriliyor.
-            if (okuyucu.State == SynthesizerState.Paused)
+            if (okuyucu.State == SynthesizerState.Ready)
             {
-                okuyucu.Resume();
+                return;
             }
-            okuyucu.SpeakAsyncCancelAll();
+
+            // İptal edilen okuyucu yeni bir okumayı başlatmadığı için yerine yenisi oluşturuluyor.
+            string ses = okuyucu.Voice.Name;
+            int hiz = okuyucu.Rate;
+            OkuyucuyuKapat();
+            OkuyucuOlustur();
+            okuyucu.SelectVoice(ses);
+            okuyucu.Rate = hiz;
+            OkumaDurumu("Hazır");
         }
 
         private void Okuyucu_SpeakStarted(object? sender, SpeakStartedEventArgs e)
@@ -218,10 +244,7 @@ namespace SpeechApp
         // Ses ve mikrofon kaynakları form kapanırken serbest bırakılıyor.
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            okuyucu.SpeakStarted -= Okuyucu_SpeakStarted;
-            okuyucu.SpeakCompleted -= Okuyucu_SpeakCompleted;
-            OkumayiDurdur();
-            okuyucu.Dispose();
+            OkuyucuyuKapat();
 
             if (tanima != null)
             {
